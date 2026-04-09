@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow anyone to create and read sessions
+    match /sessions/{sessionId} {
+      allow create: if true;
+      allow read: if true;
+      allow update: if true;
+      allow delete: if false; // Prevent deletion for audit
+      
+      // Allow signals subcollection
+      match /signals/{signalId} {
+        allow create: if true;
+        allow read: if true;
+        allow update: if false;
+        allow delete: if false;
+      }
+    }
+  }
+}
